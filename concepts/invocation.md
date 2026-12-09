@@ -89,6 +89,19 @@ For a complete list of arguments, see the **[AgenticObject reference](../referen
 
 When a user calls `invoke_agent()` on multiple agents, each agent's conversation history remains completely separate. There is no way to trace how messages between different agents interacted with each other — for example, why one particular message was prompted to an agent, or where it originated. For details on session management and context, see **[State and Persistence](./state-and-persistence.md)**.
 
+#### Custom direct invocation
+
+When deterministic logic drives orchestration, you can build custom invocation methods around `invoke_agent()`. This pattern encapsulates complex workflows, enforces business rules, or controls access before delegating to the agent.
+
+```python
+    async def custom_invoke(self, prompt: str, business_logic: dict):
+        "Custom logic before invoking the agent."
+        enriched_prompt = f"{prompt}\nbusiness_logic: {business_logic}"
+        return await self.invoke_agent(enriched_prompt)
+```
+
+See the **[Guarded Invocation Example](../examples/guarded-invocation.py)** for a complete demonstration of access control and workflow patterns.
+
 ### Indirect Invocation
 
 An agent can also indirectly invoke another agent by holding a reference to it as a member variable. This reference can be provided to the agent through a `@sandbox`-decorated function, enabling the agent to access and manipulate other agentic objects' state directly.
